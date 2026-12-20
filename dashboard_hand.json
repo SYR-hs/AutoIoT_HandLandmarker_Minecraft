@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "allow_edit": true,
+  "plugins": [],
+  "panes": [
+    {
+      "title": "왼손 상태 (이동)",
+      "width": 1,
+      "row": {
+        "3": 1
+      },
+      "col": {
+        "3": 1
+      },
+      "col_width": 1,
+      "widgets": [
+        {
+          "type": "text_widget",
+          "settings": {
+            "title": "왼손 상태",
+            "size": "big",
+            "value": "(datasources[\"hand_gesture\"] && datasources[\"hand_gesture\"][\"m2m:cin\"]) ? ((typeof datasources[\"hand_gesture\"][\"m2m:cin\"][\"con\"] === \"string\" ? JSON.parse(datasources[\"hand_gesture\"][\"m2m:cin\"][\"con\"]) : datasources[\"hand_gesture\"][\"m2m:cin\"][\"con\"]).left_hand || \"-\") : \"-\"",
+            "sparkline": false,
+            "animate": false,
+            "units": ""
+          }
+        }
+      ]
+    },
+    {
+      "title": "오른손 상태 (액션)",
+      "width": 1,
+      "row": {
+        "3": 1
+      },
+      "col": {
+        "3": 2
+      },
+      "col_width": 1,
+      "widgets": [
+        {
+          "type": "text_widget",
+          "settings": {
+            "title": "오른손 상태",
+            "size": "big",
+            "value": "(datasources[\"hand_gesture\"] && datasources[\"hand_gesture\"][\"m2m:cin\"]) ? ((typeof datasources[\"hand_gesture\"][\"m2m:cin\"][\"con\"] === \"string\" ? JSON.parse(datasources[\"hand_gesture\"][\"m2m:cin\"][\"con\"]) : datasources[\"hand_gesture\"][\"m2m:cin\"][\"con\"]).right_hand || \"-\") : \"-\"",
+            "sparkline": false,
+            "animate": false,
+            "units": ""
+          }
+        }
+      ]
+    },
+    {
+      "title": "시퀀스 (seq)",
+      "width": 1,
+      "row": {
+        "3": 1
+      },
+      "col": {
+        "3": 3
+      },
+      "col_width": 1,
+      "widgets": [
+        {
+          "type": "text_widget",
+          "settings": {
+            "title": "seq",
+            "size": "big",
+            "value": "(datasources[\"hand_gesture\"] && datasources[\"hand_gesture\"][\"m2m:cin\"]) ? ((typeof datasources[\"hand_gesture\"][\"m2m:cin\"][\"con\"] === \"string\" ? JSON.parse(datasources[\"hand_gesture\"][\"m2m:cin\"][\"con\"]) : datasources[\"hand_gesture\"][\"m2m:cin\"][\"con\"]).seq) : 0",
+            "sparkline": true,
+            "animate": false,
+            "units": ""
+          }
+        }
+      ]
+    },
+    {
+      "title": "전송 메타 정보",
+      "width": 3,
+      "row": {
+        "3": 5
+      },
+      "col": {
+        "3": 1
+      },
+      "col_width": 3,
+      "widgets": [
+        {
+          "type": "text_widget",
+          "settings": {
+            "title": "event",
+            "size": "regular",
+            "value": "(datasources[\"hand_gesture\"] && datasources[\"hand_gesture\"][\"m2m:cin\"]) ? ((typeof datasources[\"hand_gesture\"][\"m2m:cin\"][\"con\"] === \"string\" ? JSON.parse(datasources[\"hand_gesture\"][\"m2m:cin\"][\"con\"]) : datasources[\"hand_gesture\"][\"m2m:cin\"][\"con\"]).event || \"-\") : \"-\"",
+            "sparkline": false,
+            "animate": false,
+            "units": ""
+          }
+        },
+        {
+          "type": "text_widget",
+          "settings": {
+            "title": "frames",
+            "size": "regular",
+            "value": "(datasources[\"hand_gesture\"] && datasources[\"hand_gesture\"][\"m2m:cin\"]) ? ((typeof datasources[\"hand_gesture\"][\"m2m:cin\"][\"con\"] === \"string\" ? JSON.parse(datasources[\"hand_gesture\"][\"m2m:cin\"][\"con\"]) : datasources[\"hand_gesture\"][\"m2m:cin\"][\"con\"]).frames) : 0",
+            "sparkline": false,
+            "animate": false,
+            "units": "f"
+          }
+        },
+        {
+          "type": "text_widget",
+          "settings": {
+            "title": "ts",
+            "size": "regular",
+            "value": "(datasources[\"hand_gesture\"] && datasources[\"hand_gesture\"][\"m2m:cin\"]) ? ((typeof datasources[\"hand_gesture\"][\"m2m:cin\"][\"con\"] === \"string\" ? JSON.parse(datasources[\"hand_gesture\"][\"m2m:cin\"][\"con\"]) : datasources[\"hand_gesture\"][\"m2m:cin\"][\"con\"]).ts) : \"-\"",
+            "sparkline": false,
+            "animate": false,
+            "units": "s"
+          }
+        }
+      ]
+    }
+  ],
+  "datasources": [
+    {
+      "name": "hand_gesture",
+      "type": "JSON",
+      "settings": {
+        "url": "http://192.168.219.100:7579/Mobius/SYR_DEMO/hand_gesture/la",
+        "use_thingproxy": false,
+        "refresh": 1,
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json"
+          },
+          {
+            "name": "X-M2M-RI",
+            "value": "12345"
+          },
+          {
+            "name": "X-M2M-Origin",
+            "value": "SSYR_DEMO"
+          }
+        ]
+      }
+    }
+  ],
+  "columns": 3
+}
